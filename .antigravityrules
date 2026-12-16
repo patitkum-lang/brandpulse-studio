@@ -1,0 +1,20 @@
+# BrandPulse Studio — Engineering & Security Guardrails (.antigravityrules)
+
+## 1. Code Quality & Modularity
+- **Max 250 lines per file:** ห้ามเขียนไฟล์โค้ดหรือ Component ยาวเกิน 250 บรรทัด หากเริ่มยาวให้แยกออกเป็น Component ย่อยหรือ Helper ภายใต้ `src/components/` หรือ `src/lib/`
+- **Strict TypeScript:** ห้ามใช้ `any` โดยไม่จำเป็น ทุก Entity (`Brand`, `Post`, `PlatformCopy`) และ API Request/Response ต้องมี Type ชัดเจนใน `src/lib/types.ts`
+- **Design System Discipline:** ใช้ Google Material Design 3 (M3) tokens ที่กำหนดไว้ใน `src/app/globals.css` เสมอ (Tonal surfaces `#F0F4F9`, Primary `#0B57D0`, Primary Container `#D3E3FD`, Pill shapes, มุมโค้งมน 16px–24px)
+
+## 2. Secrets & API Key Security
+- **Zero Client-Side Secrets:** ห้ามฝัง `GEMINI_API_KEY` หรือ Secret ใดๆ ลงในโค้ดฝั่ง Client (`"use client"`) เด็ดขาด
+- **Server-Side Proxy Only:** การเรียก Gemini API ต้องทำผ่าน Next.js Route Handlers (`src/app/api/ai/*`) โดยอ่านค่าจาก `process.env.GEMINI_API_KEY` เท่านั้น
+- **Environment Hygiene:** ไฟล์ `.env.local` ต้องอยู่ใน `.gitignore` เสมอ ห้าม commit ขึ้น GitHub
+
+## 3. Data Ownership & Access Control
+- **Strict `userId` Check:** ทุก Document ใน Firestore (`brands`, `posts`) ต้องมีฟิลด์ `userId` และทุก Query ต้องกรองด้วย `where("userId", "==", currentUser.uid)`
+- **Firestore Security Rules:** ไฟล์ `firestore.rules` ต้องอนุญาตให้อ่าน/สร้าง/แก้ไข/ลบได้เฉพาะ `request.auth != null && request.auth.uid == resource.data.userId` เท่านั้น
+
+## 4. API Reliability & Abuse Prevention
+- **Input Validation:** ทุก API Route ต้องตรวจสอบชนิดและความยาวของ Input ก่อนส่งต่อให้ Gemini API
+- **Rate Limiting:** ทุก AI Endpoint ต้องผ่านตัวจำกัดจำนวนครั้งการเรียก (`src/lib/rateLimit.ts`) เพื่อคุมงบประมาณและป้องกันการยิงซ้ำรัวๆ
+- **Graceful Error Handling:** ห้ามปล่อยให้เซิร์ฟเวอร์แครชหรือคืน Stack Trace ออกไปหน้าบ้าน ให้คืน JSON Error ที่อ่านเข้าใจง่ายพร้อม HTTP status ที่ถูกต้อง

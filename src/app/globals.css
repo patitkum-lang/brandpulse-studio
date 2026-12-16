@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Google Material Design 3 Light Color System */
+  --md-sys-color-primary: #0b57d0;
+  --md-sys-color-primary-hover: #0842a0;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d3e3fd;
+  --md-sys-color-on-primary-container: #041e49;
+
+  --md-sys-color-secondary-container: #c2e7ff;
+  --md-sys-color-on-secondary-container: #001d35;
+
+  --md-sys-color-surface: #f8f9fa;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f3f6fc;
+  --md-sys-color-surface-container: #f0f4f9;
+  --md-sys-color-surface-container-high: #e9eef6;
+
+  --md-sys-color-on-surface: #1f1f1f;
+  --md-sys-color-on-surface-variant: #444746;
+  --md-sys-color-outline: #747775;
+  --md-sys-color-outline-variant: #dde3ea;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-plus-jakarta), var(--font-noto-thai), system-ui,
+    -apple-system, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Material 3 Tonal Card */
+.m3-card {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 24px;
+  transition: box-shadow 180ms ease, border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.m3-card-interactive:hover {
+  border-color: #b8c9e8;
+  box-shadow: 0 2px 8px rgba(11, 87, 208, 0.08);
+}
+
+/* Material 3 Pill Buttons */
+.m3-btn-filled {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: 9999px;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.m3-btn-filled:hover:not(:disabled) {
+  background-color: var(--md-sys-color-primary-hover);
+  box-shadow: 0 1px 3px rgba(11, 87, 208, 0.3);
+}
+
+.m3-btn-tonal {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: 9999px;
+  transition: background-color 150ms ease;
+}
+
+.m3-btn-tonal:hover:not(:disabled) {
+  background-color: #c2d7fb;
+}
+
+.m3-btn-outlined {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 9999px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.m3-btn-outlined:hover:not(:disabled) {
+  background-color: var(--md-sys-color-surface-container-low);
+  border-color: #c4cdd5;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfd7e3;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aeb9c9;
 }
